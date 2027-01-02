@@ -19,6 +19,7 @@ rentila-automate/
 │   ├── workflows/
 │   │   ├── avis-echeance.yml     # Cron 1er du mois + déclenchement manuel
 │   │   ├── quittance.yml         # Déclenchement manuel uniquement
+│   │   ├── ci.yml                # Typecheck + dry run sur push/PR (develop, main)
 │   │   └── codeql.yml            # Scan CodeQL (actions + javascript-typescript)
 │   └── dependabot.yml            # Mises à jour npm, target-branch develop
 └── .env                      # Secrets locaux (gitignoré)
@@ -152,6 +153,11 @@ Note : `DRY_RUN` est interprété comme `process.env.DRY_RUN === 'true'` — une
 - `main` : branche de production, mise à jour via une PR "Develop" (develop → main)
 - Dependabot configuré dans `.github/dependabot.yml` avec `target-branch: "develop"` (lu depuis `main`, la branche par défaut)
 
+### Workflow CI (`.github/workflows/ci.yml`)
+- Déclencheurs : push et PR vers `develop` et `main` (donc aussi les PR Dependabot) + manuel
+- Étapes : `npm ci` → `npm run typecheck` (`tsc --noEmit`) → dry run `avis` puis `quittance` (`DRY_RUN: 'true'`, aucun secret)
+- Ne teste pas la vraie connexion Rentila ni Playwright (le dry run ne lance pas le navigateur)
+
 ### Workflow CodeQL (`.github/workflows/codeql.yml`)
 - Langages analysés : `actions` + `javascript-typescript` (build-mode `none`)
 - Queries : `security-extended,security-and-quality`
@@ -160,6 +166,7 @@ Note : `DRY_RUN` est interprété comme `process.env.DRY_RUN === 'true'` — une
 
 ### Scripts utiles
 ```bash
+npm run typecheck       # Compilation TypeScript (tsc --noEmit), comme en CI
 npm run test:gmail      # Vérifie les scopes Gmail + cherche le dernier code Rentila
 npm run auth:gmail      # Obtient/renouvelle le refresh token
 ```

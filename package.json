@@ -9,16 +9,17 @@
     "quittance": "npx tsx src/index.ts quittance",
     "quittance:debug": "DEBUG=1 npx tsx src/index.ts quittance",
     "auth:gmail": "npx tsx src/auth-gmail.ts",
-    "test:gmail": "npx tsx src/test-gmail-scope.ts"
+    "test:gmail": "npx tsx src/test-gmail-scope.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
-    "googleapis": "^178.0.0",
-    "playwright": "^1.52.0"
+    "dotenv": "^18.0.10",
+    "googleapis": "^189.0.0",
+    "playwright": "^1.66.1"
   },
   "devDependencies": {
-    "@types/node": "^26.4.1",
-    "tsx": "^4.23.13",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.3"
   }
 }
